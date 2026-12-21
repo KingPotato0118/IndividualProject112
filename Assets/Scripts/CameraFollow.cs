@@ -28,7 +28,7 @@ public class CameraFollow : MonoBehaviour
         if (targetPosition.y > changeHeight)
         {
             cam.orthographicSize = targetPosition.y;
-            targetPosition.x += (targetPosition.y - changeHeight);
+            targetPosition.x += (targetPosition.y - changeHeight) * 0.6f;
             targetPosition.y -= (targetPosition.y - changeHeight) * 0.3f;
         }
         else
