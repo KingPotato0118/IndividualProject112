@@ -106,7 +106,8 @@ public class TerrainGenerator : MonoBehaviour
 
         hillCount++;
     }
-
+    
+    //draws the hills
     void UpdateTerrain()
     {
         edgeCollider.points = terrainPoints.ToArray();
