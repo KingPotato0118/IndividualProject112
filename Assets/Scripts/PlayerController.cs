@@ -6,6 +6,7 @@ public class PlayerController : MonoBehaviour
     private Rigidbody2D rigidBody;
     [SerializeField] private float minSpeed = 5.0f;
     [SerializeField] private float acceleration = 10.0f;
+    [SerializeField] private float downForce = 15.0f;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -22,7 +23,7 @@ public class PlayerController : MonoBehaviour
 
         if (Mouse.current.leftButton.isPressed)
         {
-            rigidBody.AddForce(Vector2.down * acceleration);
+            rigidBody.AddForce(Vector2.down * downForce);
         }
     }
 }
