@@ -3,7 +3,8 @@ using UnityEngine;
 public class PlayerController : MonoBehaviour
 {
     private Rigidbody2D rigidBody;
-    [SerializeField] private float speed = 1.0f;
+    [SerializeField] private float minSpeed = 5.0f;
+    [SerializeField] private float acceleration = 10.0f;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -13,6 +14,9 @@ public class PlayerController : MonoBehaviour
    
     void FixedUpdate()
     {
-        rigidBody.AddForce(Vector2.right * speed);
+        if (rigidBody.linearVelocity.x < minSpeed)
+        {
+            rigidBody.AddForce(Vector2.right * acceleration);
+        }
     }
 }
