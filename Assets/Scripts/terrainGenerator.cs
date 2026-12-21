@@ -106,7 +106,8 @@ public class TerrainGenerator : MonoBehaviour
 
         hillCount++;
     }
-
+    
+    //draws the hills
     void UpdateTerrain()
     {
         edgeCollider.points = terrainPoints.ToArray();
@@ -114,9 +115,11 @@ public class TerrainGenerator : MonoBehaviour
         lineRenderer.positionCount = terrainPoints.Count;
         lineRenderer.useWorldSpace = false;
 
+        float offset = lineRenderer.startWidth / 2f;
+        
         for (int i = 0; i < terrainPoints.Count; i++)
         {
-            lineRenderer.SetPosition(i, terrainPoints[i]);
+            lineRenderer.SetPosition(i, terrainPoints[i] + Vector2.down * offset);
         }
     }
 }
