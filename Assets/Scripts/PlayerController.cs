@@ -7,6 +7,13 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float minSpeed = 5.0f;
     [SerializeField] private float acceleration = 10.0f;
     [SerializeField] private float downForce = 15.0f;
+    
+    [SerializeField] private float maxLandingAngle = 40f;
+    [SerializeField] private float minImpactSpeed = 5f;
+    
+    private Vector2 previousVelocity;
+    private bool isDead = false;
+    
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -16,6 +23,11 @@ public class PlayerController : MonoBehaviour
    
     void FixedUpdate()
     {
+        if (isDead)
+        {
+            return;
+        }
+        
         if (rigidBody.linearVelocity.x < minSpeed)
         {
             rigidBody.AddForce(Vector2.right * acceleration);
@@ -25,5 +37,33 @@ public class PlayerController : MonoBehaviour
         {
             rigidBody.AddForce(Vector2.down * downForce);
         }
+        previousVelocity = rigidBody.linearVelocity;
+    }
+
+    void OnCollisionEnter2D(Collision2D collision)
+    {
+        Debug.Log("collided");
+
+    if (!collision.collider.CompareTag("Terrain") && isDead)
+        {
+            return;
+        }
+        
+        float landingAngle = 90f - Vector2.Angle(-previousVelocity, collision.GetContact(0).normal);
+
+        if (landingAngle > maxLandingAngle && previousVelocity.magnitude > minImpactSpeed)
+        {
+            Die();
+        }
+    }
+
+    void Die()
+    {
+        isDead = true;
+        Debug.Log("dead");
+        
+        rigidBody.linearVelocity = Vector2.zero;
+        rigidBody.angularVelocity = 0f;
+        rigidBody.simulated = false;
     }
 }
