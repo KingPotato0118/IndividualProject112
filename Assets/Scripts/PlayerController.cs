@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class PlayerController : MonoBehaviour
 {
@@ -17,6 +18,11 @@ public class PlayerController : MonoBehaviour
         if (rigidBody.linearVelocity.x < minSpeed)
         {
             rigidBody.AddForce(Vector2.right * acceleration);
+        }
+
+        if (Mouse.current.leftButton.isPressed)
+        {
+            rigidBody.AddForce(Vector2.down * acceleration);
         }
     }
 }
