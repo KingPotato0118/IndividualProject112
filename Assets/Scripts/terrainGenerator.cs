@@ -18,6 +18,9 @@ public class TerrainGenerator : MonoBehaviour
 
     [SerializeField] private float generateDistance = 120f;
     [SerializeField] private float removeDistance = 30f;
+    
+    [SerializeField] private float startingHeight = 25f;
+    [SerializeField] private float startingWidth = 30f;
 
     private float currentX = 0f;
     private float currentY = 0f;
@@ -31,6 +34,8 @@ public class TerrainGenerator : MonoBehaviour
         edgeCollider = GetComponent<EdgeCollider2D>();
         lineRenderer = GetComponent<LineRenderer>();
 
+        currentY = startingHeight;
+        
         terrainPoints.Add(new Vector2(currentX, currentY));
 
         GenerateTerrain();
@@ -77,6 +82,11 @@ public class TerrainGenerator : MonoBehaviour
 
         float targetY;
 
+        if (hillCount == 0)
+        {
+            width = startingWidth;
+            targetY = -height;
+        }
         // Alternate between downhill and uphill
         if (hillCount % 2 == 0)
         {

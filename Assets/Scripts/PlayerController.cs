@@ -38,24 +38,28 @@ public class PlayerController : MonoBehaviour
         {
             rigidBody.AddForce(Vector2.down * downForce);
         }
+        if (gameObject.transform.position.x >= 2 && rigidBody.linearVelocity.x <= 0)
+        {
+            Die();
+        }
+        
         previousVelocity = rigidBody.linearVelocity;
     }
 
     void OnCollisionEnter2D(Collision2D collision)
     {
-        Debug.Log("collided");
+    
+        float landingAngle = 90f - Vector2.Angle(-previousVelocity, collision.GetContact(0).normal);
 
-    if (!collision.collider.CompareTag("Terrain") && isDead)
+        if (!collision.collider.CompareTag("Terrain") && isDead)
         {
             return;
         }
         
-        float landingAngle = 90f - Vector2.Angle(-previousVelocity, collision.GetContact(0).normal);
-
         if (landingAngle > maxLandingAngle && previousVelocity.magnitude > minImpactSpeed)
-        {
+        { 
             Die();
-        }
+        }   
     }
 
     void Die()
