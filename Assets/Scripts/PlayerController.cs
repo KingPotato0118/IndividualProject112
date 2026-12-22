@@ -11,6 +11,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float maxLandingAngle = 40f;
     [SerializeField] private float minImpactSpeed = 5f;
     
+    [SerializeField] private GameManager gameManager;
     private Vector2 previousVelocity;
     private bool isDead = false;
     
@@ -65,5 +66,7 @@ public class PlayerController : MonoBehaviour
         rigidBody.linearVelocity = Vector2.zero;
         rigidBody.angularVelocity = 0f;
         rigidBody.simulated = false;
+
+        gameManager.GameOver();
     }
 }
