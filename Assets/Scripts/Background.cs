@@ -6,7 +6,7 @@ public class Background : MonoBehaviour
     
     void Update()
     {
-        Vector3 targetPosition = new Vector3(camera.position.x, 35, 1);
+        Vector3 targetPosition = new Vector3(camera.position.x, 40, 1);
         transform.position = targetPosition;
     }
 }

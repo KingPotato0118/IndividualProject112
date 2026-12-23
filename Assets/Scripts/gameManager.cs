@@ -10,6 +10,8 @@ public class GameManager : MonoBehaviour
     [SerializeField] private Transform player;
     [SerializeField] private TMP_Text scoreText;
 
+    [SerializeField] private AudioSource backgroundMusic;
+    
     private Rigidbody2D playerRB;
     
     public bool isGameOver = false;
@@ -60,12 +62,16 @@ public class GameManager : MonoBehaviour
         startText.SetActive(false);
         
         playerRB.simulated = true;
+        
+        backgroundMusic.Play();
     }
     
     public void GameOver()
     {
         isGameOver = true;
         gameOverPanel.SetActive(true);
+        
+        backgroundMusic.Stop();
     }
 
     public void Retry()

@@ -1144,7 +1144,7 @@ MonoBehaviour:
   minSpeed: 1
   acceleration: 5
   downForce: 25.1
-  maxLandingAngle: 45
+  maxLandingAngle: 40
   minImpactSpeed: 15
   gameManager: {fileID: 1762107723}
 --- !u!1 &1590568790

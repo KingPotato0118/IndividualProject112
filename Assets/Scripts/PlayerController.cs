@@ -3,7 +3,11 @@ using UnityEngine.InputSystem;
 
 public class PlayerController : MonoBehaviour
 {
+    private AudioSource audioSource;
     private Rigidbody2D rigidBody;
+
+    [SerializeField] private AudioClip diveSound;
+    
     [SerializeField] private float minSpeed = 5.0f;
     [SerializeField] private float acceleration = 10.0f;
     [SerializeField] private float downForce = 15.0f;
@@ -12,6 +16,8 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float minImpactSpeed = 5f;
     
     [SerializeField] private GameManager gameManager;
+    
+    
     private Vector2 previousVelocity;
     private bool isDead = false;
     
@@ -19,8 +25,21 @@ public class PlayerController : MonoBehaviour
     void Start()
     {
         rigidBody = GetComponent<Rigidbody2D>();
+        audioSource = GetComponent<AudioSource>();
     }
 
+    void Update()
+    {
+        if (isDead || !gameManager.gameStarted)
+        {
+            return;
+        }
+
+        if (Mouse.current.leftButton.wasPressedThisFrame)
+        {
+            audioSource.PlayOneShot(diveSound);
+        }
+    }
    
     void FixedUpdate()
     {
